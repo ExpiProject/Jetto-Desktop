@@ -2,9 +2,23 @@ import os
 
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QAction, QKeySequence
-from PySide6.QtWidgets import QMainWindow, QMessageBox, QSpacerItem, QSizePolicy, QDialog, QVBoxLayout, QLabel, \
-    QDialogButtonBox, QWidget, QProgressBar, QPushButton
+from PySide6.QtWidgets import (
+    QDialog,
+    QDialogButtonBox,
+    QLabel,
+    QMainWindow,
+    QMessageBox,
+    QProgressBar,
+    QPushButton,
+    QSizePolicy,
+    QSpacerItem,
+    QVBoxLayout,
+    QWidget,
+)
+
 from jetto_desktop import config
+from jetto_desktop.views.hierarchy_view import HierarchyView
+
 
 class MainView(QMainWindow):
     def __init__(self):
@@ -15,6 +29,9 @@ class MainView(QMainWindow):
         self.latest_update_info = None
 
         self._create_menu_bar()
+
+        self.dock = HierarchyView(self)
+        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.dock)
 
     def _create_menu_bar(self):
         menubar = self.menuBar()

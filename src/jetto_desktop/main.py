@@ -1,9 +1,9 @@
 import sys
-from jetto_desktop import config
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
 
+from jetto_desktop import config
 from jetto_desktop.views.main_view import MainView
 
 
