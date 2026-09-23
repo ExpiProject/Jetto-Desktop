@@ -44,3 +44,26 @@ SCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
 ACTIVE_SCRIPT_PATH = SCRIPTS_DIR / "active_task.py"
 
 ASSETS_DIR = BASE_DIR / "assets"
+ICONS_DIR = ASSETS_DIR / "icons"
+IMAGES_DIR = ASSETS_DIR / "images"
+STYLES_DIR = ASSETS_DIR / "styles"
+
+# Default Placeholder & Asset Paths
+PLACEHOLDER_ICON = ICONS_DIR / "placeholder.svg"
+PLACEHOLDER_IMAGE = IMAGES_DIR / "placeholder.jpg"
+APP_ICON = ICONS_DIR / "jetto.png"
+
+
+def get_asset_path(*paths: str | Path) -> Path:
+    """Returns the absolute path to an asset located inside the assets/ directory."""
+    return ASSETS_DIR.joinpath(*paths)
+
+
+def get_icon_path(name: str) -> Path:
+    """Returns the path to an icon inside assets/icons/."""
+    return ICONS_DIR / name
+
+
+def get_image_path(name: str) -> Path:
+    """Returns the path to an image inside assets/images/."""
+    return IMAGES_DIR / name

@@ -12,12 +12,14 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSizePolicy,
     QSpacerItem,
+    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
 
 from jetto_desktop import config
 from jetto_desktop.views.hierarchy_view import HierarchyView
+from jetto_desktop.views.metadata_view import MetadataView
 
 
 class MainView(QMainWindow):
@@ -30,27 +32,40 @@ class MainView(QMainWindow):
 
         self._create_menu_bar()
 
-        self.dock = HierarchyView(self)
-        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.dock)
+        self.tabs = QTabWidget(self)
+        self.tabs.setTabsClosable(True)
+        self.tabs.setMovable(True)
+
+        self.tab1 = QWidget()
+        self.tab2 = QWidget()
+        self.tabs.addTab(self.tab1, "Editor")
+
+        self.setCentralWidget(self.tabs)
+
+        self.hierarchy_dock = HierarchyView(self)
+        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.hierarchy_dock)
+
+        self.metadata_dock = MetadataView(self)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.metadata_dock)
 
     def _create_menu_bar(self):
         menubar = self.menuBar()
-        help_menu = menubar.addMenu('&Help')
+        help_menu = menubar.addMenu("&Help")
 
-        about_action = QAction('&About', self)
+        about_action = QAction("&About", self)
         about_action.triggered.connect(self.on_about)
         help_menu.addAction(about_action)
 
     def on_about(self):
         dialog = QDialog(self)
-        dialog.setWindowTitle(f'About {config.APP_NAME}')
+        dialog.setWindowTitle(f"About {config.APP_NAME}")
         dialog.setFixedSize(400, 200)
 
         layout = QVBoxLayout(dialog)
 
         label = QLabel(
-            f'<b>{config.APP_NAME}</b><br>'
-            f'Version {config.APP_VERSION}<br>'
+            f"<b>{config.APP_NAME}</b><br>"
+            f"Version {config.APP_VERSION}<br>"
             f'Maintained by <a href="{config.MAINTAINER_WEB}">{config.MAINTAINER}</a>'
         )
         label.setTextFormat(Qt.TextFormat.RichText)
