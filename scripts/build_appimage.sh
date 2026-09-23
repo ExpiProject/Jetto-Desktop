@@ -3,12 +3,12 @@ set -e
 
 # --- Configuration & Paths ---
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP_NAME="zeroxe"
-APP_DISPLAY_NAME="Zeroxe"
+APP_NAME="jetto-desktop"
+APP_DISPLAY_NAME="Jetto"
 APP_DIR="${PROJECT_ROOT}/build/AppDir"
 DIST_DIR="${PROJECT_ROOT}/dist"
 APPIMAGE_TOOL="${PROJECT_ROOT}/build/appimagetool-x86_64.AppImage"
-ICON_SOURCE="${PROJECT_ROOT}/assets/icons/zeroxe.png"
+ICON_SOURCE="${PROJECT_ROOT}/assets/icons/jetto.png"
 
 echo "==> Building AppImage for ${APP_DISPLAY_NAME}..."
 
@@ -31,6 +31,9 @@ cp -r "${DIST_DIR}/${APP_NAME}/"* "${APP_DIR}/usr/bin/"
 if [ -f "${ICON_SOURCE}" ]; then
     cp "${ICON_SOURCE}" "${APP_DIR}/usr/share/icons/hicolor/256x256/apps/${APP_NAME}.png"
     cp "${ICON_SOURCE}" "${APP_DIR}/${APP_NAME}.png"
+elif [ -f "${PROJECT_ROOT}/assets/icons/app_icon.png" ]; then
+    cp "${PROJECT_ROOT}/assets/icons/app_icon.png" "${APP_DIR}/usr/share/icons/hicolor/256x256/apps/${APP_NAME}.png"
+    cp "${PROJECT_ROOT}/assets/icons/app_icon.png" "${APP_DIR}/${APP_NAME}.png"
 else
     echo "==> [Warning] No icon found at ${ICON_SOURCE}. Generating fallback placeholder..."
     # 256x256 dummy 1-pixel PNG fallback
@@ -62,7 +65,7 @@ export PATH="${SELF_DIR}/usr/bin:${PATH}"
 export LD_LIBRARY_PATH="${SELF_DIR}/usr/bin:${LD_LIBRARY_PATH}"
 
 # Execute target binary while forwarding all terminal arguments
-exec "${SELF_DIR}/usr/bin/zeroxe" "$@"
+exec "${SELF_DIR}/usr/bin/jetto-desktop" "$@"
 EOF
 chmod +x "${APP_DIR}/AppRun"
 

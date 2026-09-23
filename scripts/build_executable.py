@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build script to bundle Zeroxe into a standalone executable using PyInstaller.
+"""Build script to bundle Jetto into a standalone executable using PyInstaller.
 
 Usage:
     uv run python scripts/build_executable.py [--onedir | --onefile]
@@ -16,10 +16,10 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = PROJECT_ROOT / "src"
 ASSETS_DIR = PROJECT_ROOT / "assets"
-TEMPLATES_DIR = PROJECT_ROOT / "user_scripts" / "templates"
 DIST_DIR = PROJECT_ROOT / "dist"
 BUILD_DIR = PROJECT_ROOT / "build"
-ENTRY_POINT = SRC_DIR / "zeroxe" / "main.py"
+ENTRY_POINT = SRC_DIR / "jetto_desktop" / "main.py"
+APP_NAME = "jetto-desktop"
 
 
 def build_binary(onefile: bool = True, clean: bool = True) -> None:
@@ -38,34 +38,38 @@ def build_binary(onefile: bool = True, clean: bool = True) -> None:
         sys.executable,
         "-m",
         "PyInstaller",
-        "--name=zeroxe",
+        f"--name={APP_NAME}",
         "--onefile" if onefile else "--onedir",
         "--clean",
         "--noconfirm",
         # Keep console attached so CLI/headless flags work (-b, -P, etc.)
         "--console",
-        # Ensure root of src is resolvable for 'zeroxe.*' imports
+        # Ensure root of src is resolvable for 'jetto_desktop.*' imports
         f"--paths={SRC_DIR}",
     ]
 
-    # Bundle assets (icons, styles) if directory exists
+    # Bundle assets (icons, images, styles) if directory exists
     if ASSETS_DIR.exists() and any(ASSETS_DIR.iterdir()):
         pyinstaller_cmd.append(f"--add-data={ASSETS_DIR}{sep}assets")
-
-    # Bundle starter script templates if directory exists
-    if TEMPLATES_DIR.exists() and any(TEMPLATES_DIR.iterdir()):
-        pyinstaller_cmd.append(f"--add-data={TEMPLATES_DIR}{sep}user_scripts/templates")
 
     # Explicit hidden imports to prevent runtime missing module errors
     hidden_imports = [
         "PySide6.QtCore",
         "PySide6.QtGui",
         "PySide6.QtWidgets",
-        "zeroxe.api",
-        "zeroxe.cli",
-        "zeroxe.views",
-        "zeroxe.services",
-        "zeroxe.utils",
+        "PySide6.QtMultimedia",
+        "jetto_desktop",
+        "jetto_desktop.config",
+        "jetto_desktop.controllers",
+        "jetto_desktop.models",
+        "jetto_desktop.utils",
+        "jetto_desktop.views",
+        "jetto_desktop.views.components",
+        "jetto_desktop.views.components.two_colum_table",
+        "jetto_desktop.views.hierarchy_view",
+        "jetto_desktop.views.main_view",
+        "jetto_desktop.views.metadata_view",
+        "gazu",
         "packaging",
         "packaging.version",
         "requests",
@@ -77,15 +81,15 @@ def build_binary(onefile: bool = True, clean: bool = True) -> None:
     pyinstaller_cmd.append(str(ENTRY_POINT))
 
     print(f"    Running command: {' '.join(pyinstaller_cmd)}")
-    result = subprocess.run(pyinstaller_cmd)
+    result = subprocess.run(pyinstaller_cmd, check=False)
 
     if result.returncode != 0:
         print("\n[Build Failed] PyInstaller exited with an error.")
         sys.exit(result.returncode)
 
-    executable_name = "zeroxe.exe" if platform.system() == "Windows" else "zeroxe"
+    executable_name = f"{APP_NAME}.exe" if platform.system() == "Windows" else APP_NAME
     output_target = (
-        DIST_DIR / executable_name if onefile else DIST_DIR / "zeroxe" / executable_name
+        DIST_DIR / executable_name if onefile else DIST_DIR / APP_NAME / executable_name
     )
 
     print("\n" + "=" * 50)
@@ -95,7 +99,7 @@ def build_binary(onefile: bool = True, clean: bool = True) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build standalone Zeroxe executable.")
+    parser = argparse.ArgumentParser(description="Build standalone Jetto executable.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument(
         "--onefile",
