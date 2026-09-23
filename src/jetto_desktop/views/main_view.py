@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 from jetto_desktop import config
 from jetto_desktop.views.hierarchy_view import HierarchyView
 from jetto_desktop.views.metadata_view import MetadataView
+from jetto_desktop.views.scenefiles_view import SceneFilesView
 
 
 class MainView(QMainWindow):
@@ -36,9 +37,9 @@ class MainView(QMainWindow):
         self.tabs.setTabsClosable(True)
         self.tabs.setMovable(True)
 
-        self.tab1 = QWidget()
+        self.tab1 = SceneFilesView()
         self.tab2 = QWidget()
-        self.tabs.addTab(self.tab1, "Editor")
+        self.tabs.addTab(self.tab1, "SceneFiles")
 
         self.setCentralWidget(self.tabs)
 
