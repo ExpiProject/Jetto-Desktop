@@ -27,7 +27,7 @@ class MainView(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle(config.APP_NAME)
-        self.resize(800, 600)
+        self.resize(1400, 600)
 
         self.latest_update_info = None
 
