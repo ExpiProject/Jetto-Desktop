@@ -1,0 +1,79 @@
+global:
+  project_name: ""
+  launcger_version: "v1.0.0"
+
+departments:
+  asset:
+    - name: "Modeling"
+      abbreviation: "mod"
+  shot:
+    - name: "Layout"
+      abbreviation: "lay"
+    - name: "Animation"
+      abbreviation: "anm"
+    - name: "FX"
+      abbreviation: "fx"
+    - name: "Lighting"
+      abbreviation: "lgt"
+    - name: "Compositing"
+      abbreviation: "cmp"
+
+assets:
+  type:
+    - name: "char"
+      abbreviation: "char"
+      prefix: "c-"
+      suffix: ""
+    - name: "prop"
+      abbreviation: "prp"
+      prefix: "p-"
+      suffix: ""
+    - name: "set"
+      abbreviation: "set"
+      prefix: "s-"
+      suffix: ""
+    - name: "vehicle"
+      abbreviation: "vhc"
+      prefix: "v-"
+      suffix: ""
+
+paths:
+  project_root: ""
+
+  # Shot naming
+  episode: "@self@"
+  sequence: "@episode@_@self@"
+  shot: "@episode@_@sequence@_@self@"
+  shot_path: "@episode@/@sequence@/@shot@"
+
+  # Top-level stage folders
+  pipeline: "@project_root@/00_pipeline"
+  management: "@project_root@/01_management"
+  production: "@project_root@/02_production"
+  resources: "@project_root@/03_resources"
+  output: "@project_root@/04_output"
+
+  # 00_pipeline subfolders
+  pipeline_config: "@pipeline@/config"
+  pipeline_data: "@pipeline@/data"
+  pipeline_plugins: "@pipeline@/plugins"
+  pipeline_scripts: "@pipeline@/scripts"
+
+  # 02_production subfolders
+  assets: "@production@/assets/@asset_type@"
+  editorial: "@production@/editorial"
+  shots: "@production@/shots/@department@/@shot_path@"
+
+  # 04_delivery subfolders
+  output_master: "@output@/master/@department@/@shot_path@"
+  output_playblasts: "@output@/playblasts/@department@/@shot_path@"
+  output_trailer: "@output@/trailer"
+
+  # Pipeline datas
+  asset_data: "@pipeline_data@/assets/@asset_type@"
+  asset_version: "@pipeline_data@/assets/@asset_type@/@asset_name@/@version@"
+  asset_logs: "@pipeline_data@/assets/@asset_type@/@asset_name@"
+  
+  shot_data: "@pipeline_data@/shots/@shot_path@"
+  shot_version: "@pipeline_data@/shots/@shot_path@/@department@/@version@"
+  shot_logs: "@pipeline_data@/shots/@shot_path@/logs/@department@"
